@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MARKET & STORE SHOP - Free Fire Top Up</title>
+<title>MARKET & STORE SHOP</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#f0f2f5;padding-bottom:85px}
-header{background:#fff;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.logo{font-weight:900;font-size:17px;line-height:1}
+header{background:#fff;padding:12px 15px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
+.logo{font-weight:900;font-size:18px;line-height:1}
 .logo span{color:#ff6a00}
 .live{font-size:11px;color:#00a651;font-weight:bold}
-.banner{margin:12px;border-radius:18px;overflow:hidden;position:relative}
-.banner img{width:100%;height:230px;object-fit:cover;display:block}
-.banner-box{position:absolute;left:12px;bottom:12px;right:12px;background:rgba(0,0,0,.6);color:#fff;padding:12px;border-radius:12px;display:flex;gap:12px;align-items:center}
-.banner-box img{width:58px;height:58px;border-radius:12px;object-fit:cover}
-.banner-box h2{font-size:20px}
+.banner{margin:12px;border-radius:18px;overflow:hidden;position:relative;height:220px;background:linear-gradient(135deg,#ff2d00,#ff8a00,#ffd400);display:flex;align-items:flex-end}
+.banner-emoji{position:absolute;right:10px;top:5px;font-size:110px;opacity:.9}
+.banner-box{margin:12px;width:100%;background:rgba(0,0,0,.65);color:#fff;padding:12px;border-radius:12px;display:flex;gap:12px;align-items:center}
+.banner-icon{width:58px;height:58px;background:#ffd400;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:32px}
+.banner-box h2{font-size:22px}
 .banner-box p{font-size:12px;color:#ffd700}
 .info{margin:0 12px;display:flex;gap:8px}
-.info a{flex:1;text-align:center;text-decoration:none;padding:11px;border-radius:12px;font-weight:bold;font-size:13px}
+.info a{flex:1;text-align:center;text-decoration:none;padding:12px 8px;border-radius:12px;font-weight:bold;font-size:13px;line-height:1.3}
 .yellow{background:#ffd400;color:#000}
 .green{background:#25D366;color:#fff}
 .step{margin:16px 12px}
@@ -27,73 +27,61 @@ header{background:#fff;padding:12px 15px;display:flex;align-items:center;justify
 .box{background:#fff;padding:12px;border-radius:12px;display:flex;gap:8px}
 .box input{flex:1;padding:12px;border:1px solid #ddd;border-radius:10px}
 .box button{background:#0b7bff;color:#fff;border:0;padding:0 18px;border-radius:10px;font-weight:bold}
-.tabs{display:flex;gap:8px;margin:12px 0}
-.tabs button{padding:9px 16px;border-radius:20px;border:1px solid #ddd;background:#fff;font-weight:bold}
-.tabs .active{background:#0b7bff;color:#fff;border-color:#0b7bff}
+.tabs{display:flex;gap:8px;margin:12px 0;overflow-x:auto}
+.tabs button{white-space:nowrap;padding:9px 16px;border-radius:20px;border:1px solid #ddd;background:#fff;font-weight:bold}
+.tabs .active{background:#0b7bff;color:#fff}
 .section-title{background:#ffd400;padding:11px;text-align:center;border-radius:12px;font-weight:900;margin:18px 0 10px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.card{background:#fff;border-radius:14px;padding:12px;position:relative;box-shadow:0 2px 8px rgba(0,0,0,.06)}
-.card img{width:100%;height:90px;object-fit:cover;border-radius:10px}
-.card .hot{position:absolute;top:8px;right:8px;background:#00a651;color:#fff;font-size:10px;padding:4px 8px;border-radius:10px;z-index:2}
-.card h4{font-size:18px;margin:8px 0 2px}
+.card{background:#fff;border-radius:14px;padding:12px;position:relative}
+.card-top{height:80px;border-radius:10px;background:linear-gradient(135deg,#7b2ff7,#ff2d95);display:flex;align-items:center;justify-content:center;font-size:42px}
+.card-top.blue{background:linear-gradient(135deg,#007bff,#00d4ff)}
+.card .hot{position:absolute;top:8px;right:8px;background:#00a651;color:#fff;font-size:10px;padding:4px 8px;border-radius:10px}
+.card h4{font-size:16px;margin:8px 0 2px}
 .card small{background:#e8f5e9;padding:2px 7px;border-radius:10px;font-size:11px}
 .price{margin-top:8px;font-weight:900;font-size:17px;color:#0b3d91}
 .add{width:100%;margin-top:8px;background:#0b7bff;color:#fff;border:0;padding:11px;border-radius:10px;font-weight:bold}
-nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #ddd;z-index:20}
+nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px 0;border-top:1px solid #ddd}
 nav a{text-decoration:none;color:#666;font-size:12px;text-align:center}
 nav a.active{color:#0b7bff;font-weight:bold}
 </style>
 </head>
 <body>
 
-<header>
-<div><div class="logo">MARKET & <span>STORE SHOP</span></div><div class="live">● En ligne</div></div>
-<div>⬇️ 🔔 ⚙️</div>
-</header>
+<header><div><div class="logo">MARKET & <span>STORE SHOP</span></div><div class="live">● En ligne</div></div><div>⬇️ 🔔 ⚙️</div></header>
 
 <div class="banner">
-<img src="https://dl.dir.freefiremobile.com/common/web_event/official2.ashx">
-<div class="banner-box">
-<img src="https://i.imgur.com/2l1Q9aL.png">
-<div><h2>FREE FIRE</h2><p>⚡ Livraison en 1 à 10 min • MVola</p></div>
-</div>
+<div class="banner-emoji">🔥🎮</div>
+<div class="banner-box"><div class="banner-icon">💎</div><div><h2>FREE FIRE</h2><p>⚡ Livraison en 1 à 10 min • MVola</p></div></div>
 </div>
 
 <div class="info">
 <a class="yellow" href="#">👉 Mikitika Facebook -> Alefaso MVola -> Recevoir Diamants</a>
-<a class="green" href="https://wa.me/261000000000">📣 Suivre Canal WhatsApp</a>
+<a class="green" href="#">📣 Suivre Canal WhatsApp</a>
 </div>
 
 <div class="step">
 <h3><b>1</b> Connexion joueur</h3>
 <div class="box"><input placeholder="Entrez votre ID joueur"><button>Connexion</button></div>
-
 <h3 style="margin-top:18px"><b>2</b> Choisissez vos offres</h3>
 <div class="tabs"><button class="active">TOP UP</button><button>LEVEL UP</button><button>ABONNEMENT</button></div>
 
 <div class="section-title">✨ LEVEL UP ✨</div>
 <div class="grid">
-<div class="card"><h4>💎 Level up 120</h4><div class="price">3 900 Ar</div><button class="add">+ AJOUTER</button></div>
-<div class="card"><h4>💎 Level up 200</h4><div class="price">4 900 Ar</div><button class="add">+ AJOUTER</button></div>
-<div class="card"><h4>💎 Level up 350</h4><div class="price">6 900 Ar</div><button class="add">+ AJOUTER</button></div>
-<div class="card"><span class="hot">HOT</span><h4>💎 Level up 1270</h4><div class="price">26 000 Ar</div><button class="add">+ AJOUTER</button></div>
+<div class="card"><div class="card-top">💎</div><h4>Level up 120</h4><div class="price">3 900 Ar</div><button class="add">+ AJOUTER</button></div>
+<div class="card"><div class="card-top blue">💎</div><h4>Level up 200</h4><div class="price">4 900 Ar</div><button class="add">+ AJOUTER</button></div>
+<div class="card"><div class="card-top">💎</div><h4>Level up 350</h4><div class="price">6 900 Ar</div><button class="add">+ AJOUTER</button></div>
+<div class="card"><span class="hot">HOT</span><div class="card-top blue">💎</div><h4>Level up 1270</h4><div class="price">26 000 Ar</div><button class="add">+ AJOUTER</button></div>
 </div>
 
 <div class="section-title">💎 TOP-UP</div>
 <div class="grid">
-<div class="card"><span class="hot">HOT</span><img src="https://i.imgur.com/8Qm8Z0L.jpg"><h4>💎 110</h4><small>(100 + 10)</small><div class="price">4 800 Ar</div><button class="add">+ AJOUTER</button></div>
-<div class="card"><img src="https://i.imgur.com/8Qm8Z0L.jpg"><h4>💎 231</h4><small>(210 + 21)</small><div class="price">9 800 Ar</div><button class="add">+ AJOUTER</button></div>
-<div class="card"><img src="https://i.imgur.com/8Qm8Z0L.jpg"><h4>💎 341</h4><small>(310 + 31)</small><div class="price">14 700 Ar</div><button class="add">+ AJOUTER</button></div>
-<div class="card"><img src="https://i.imgur.com/8Qm8Z0L.jpg"><h4>💎 583</h4><small>(530 + 53)</small><div class="price">25 500 Ar</div><button class="add">+ AJOUTER</button></div>
+<div class="card"><span class="hot">HOT</span><div class="card-top">💎</div><h4>110 💎</h4><small>(100 + 10)</small><div class="price">4 800 Ar</div><button class="add">+ AJOUTER</button></div>
+<div class="card"><div class="card-top blue">💎</div><h4>231 💎</h4><small>(210 + 21)</small><div class="price">9 800 Ar</div><button class="add">+ AJOUTER</button></div>
+<div class="card"><div class="card-top">💎</div><h4>341 💎</h4><small>(310 + 31)</small><div class="price">14 700 Ar</div><button class="add">+ AJOUTER</button></div>
+<div class="card"><div class="card-top blue">💎</div><h4>583 💎</h4><small>(530 + 53)</small><div class="price">25 500 Ar</div><button class="add">+ AJOUTER</button></div>
 </div>
 </div>
 
-<nav>
-<a class="active" href="#">🏠<br>Accueil</a>
-<a href="#">🛒<br>Panier</a>
-<a href="#">🕒<br>Historique</a>
-<a href="#">✉️<br>Messages</a>
-<a href="#">👤<br>Compte</a>
-</nav>
+<nav><a class="active" href="#">🏠<br>Accueil</a><a href="#">🛒<br>Panier</a><a href="#">🕒<br>Historique</a><a href="#">✉️<br>Messages</a><a href="#">👤<br>Compte</a></nav>
 </body>
-</html>
+                                                                                                                                          </html>
