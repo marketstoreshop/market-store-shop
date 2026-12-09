@@ -1,75 +1,22 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MARKET & STORE SHOP</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#070b1a;color:#fff;padding-bottom:150px !important}
-header{background:#0d1228;padding:12px 14px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:20}
-.logo{display:flex;align-items:center;gap:8px}
-.logo-icon{width:42px;height:42px;background:linear-gradient(135deg,#00c6ff,#7b2ff7);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px}
-.logo b{font-size:17px}
-.logo b span{color:#00c6ff}
-.logo small{color:#00ff7f;font-size:11px}
-.top-btns span{width:38px;height:38px;background:#1a2145;border-radius:10px;display:flex;align-items:center;justify-content:center;margin-left:6px}
-.banner{margin:12px;border-radius:18px;height:180px;background:linear-gradient(135deg,#ff2d00,#ff8a00);display:flex;align-items:flex-end;padding:12px}
-.banner-box{background:rgba(0,0,0,.7);padding:12px;border-radius:12px;display:flex;gap:10px;align-items:center;width:100%}
-.banner-icon{width:56px;height:56px;background:#ffd400;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px}
-.step{margin:14px}
-.step h3{font-size:17px;margin-bottom:10px}
-.step h3 b{background:#7b2ff7;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;margin-right:6px}
-.box{background:#141a35;padding:12px;border-radius:14px;display:flex;gap:8px;border:1px solid #2a3560;margin-left:6px}
-.box input{flex:1;background:#070b1a;border:1px solid #2a3560;color:#fff;padding:14px;border-radius:10px;font-size:15px;min-width:0}
-.box button{background:linear-gradient(90deg,#00c6ff,#7b2ff7);color:#fff;border:0;padding:0 16px;border-radius:10px;font-weight:bold;white-space:nowrap}
-.tabs{display:flex;gap:8px;overflow-x:auto}
-.tabs button{white-space:nowrap;background:#141a35;color:#aaa;border:1px solid #2a3560;padding:10px 16px;border-radius:20px;font-weight:bold}
-.tabs .active{background:linear-gradient(90deg,#00c6ff,#7b2ff7);color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px;margin-bottom:20px !important}
-.card{background:linear-gradient(180deg,#1a2145,#0d1228);border:1px solid #2a3560;border-radius:16px;padding:12px;position:relative}
-.card .hot{position:absolute;top:10px;right:10px;background:#00a651;padding:4px 8px;border-radius:10px;font-size:10px}
-.card h4{font-size:24px;margin-top:26px}
-.card small{background:#0a4d2a;padding:4px 9px;border-radius:10px;font-size:12px;color:#7dffb0}
-.price{font-size:22px;font-weight:900;margin-top:12px}
-.price span{font-size:13px}
-.add{width:100%;margin-top:10px;background:#1a2145;border:1px solid #2a3560;color:#fff;padding:11px;border-radius:10px;font-weight:bold}
-nav{position:fixed;bottom:10px !important;left:10px;right:10px;background:#0d1228;border:1px solid #2a3560;border-radius:16px;display:flex;justify-content:space-around;padding:8px;z-index:20}
-nav a{text-decoration:none;color:#888;font-size:12px;text-align:center;padding:6px 10px;border-radius:12px}
-nav a.active{background:linear-gradient(90deg,#00c6ff,#7b2ff7);color:#fff}
-</style>
-</head>
-<body>
-<header><div class="logo"><div class="logo-icon">🛒</div><div><b>MARKET & <span>STORE SHOP</span></b><br><small>● En ligne</small></div></div><div class="top-btns"><span>⬇️</span><span>🔔</span><span>⚙️</span></div></header>
-<div class="banner"><div class="banner-box"><div class="banner-icon">🔥</div><div><h2>FREE FIRE</h2><p>⚡ Livraison en 1 à 10 min</p></div></div></div>
-<div class="step">
-<h3><b>1</b> Connexion joueur</h3>
-<div class="box"><input id="uid" placeholder="Entrez votre ID joueur"><button onclick="checkUID()">Connexion</button></div>
-<p id="uidmsg" style="font-size:12px;color:#7dffb0;margin-top:6px"></p>
-<h3 style="margin-top:18px"><b>2</b> Choisissez vos offres</h3>
-<div class="tabs"><button class="active" onclick="showTab('topup',this)">• TOP UP</button><button onclick="showTab('level',this)">LEVEL UP</button><button onclick="showTab('abo',this)">ABONNEMENT</button></div>
-<div id="topup" class="grid">
-<div class="card"><span class="hot">HOT</span><h4>💎 110</h4><small>(100 + 10)</small><div style="color:#aaa;font-size:11px;margin-top:14px">PRIX</div><div class="price">4 800 <span>Ar</span></div><button class="add" onclick="order('110 Diamants - 4800 Ar')">+ AJOUTER</button></div>
-<div class="card"><h4>💎 231</h4><small>(210 + 21)</small><div style="color:#aaa;font-size:11px;margin-top:14px">PRIX</div><div class="price">9 800 <span>Ar</span></div><button class="add" onclick="order('231 Diamants - 9800 Ar')">+ AJOUTER</button></div>
-<div class="card"><h4>💎 341</h4><small>(310 + 31)</small><div style="color:#aaa;font-size:11px;margin-top:14px">PRIX</div><div class="price">14 700 <span>Ar</span></div><button class="add" onclick="order('341 Diamants - 14700 Ar')">+ AJOUTER</button></div>
-<div class="card"><h4>💎 583</h4><small>(530 + 53)</small><div style="color:#aaa;font-size:11px;margin-top:14px">PRIX</div><div class="price">25 500 <span>Ar</span></div><button class="add" onclick="order('583 Diamants - 25500 Ar')">+ AJOUTER</button></div>
-</div>
-<div id="level" class="grid" style="display:none">
-<div class="card"><h4>💎 120</h4><small>LEVEL UP</small><div style="color:#aaa;font-size:11px;margin-top:14px">PRIX</div><div class="price">3 900 <span>Ar</span></div><button class="add" onclick="order('Level up 120 - 3900 Ar')">+ AJOUTER</button></div>
-<div class="card"><h4>💎 200</h4><small>LEVEL UP</small><div style="color:#aaa;font-size:11px;margin-top:14px">PRIX</div><div class="price">4 900 <span>Ar</span></div><button class="add" onclick="order('Level up 200 - 4900 Ar')">+ AJOUTER</button></div>
-<div class="card"><h4>💎 350</h4><small>LEVEL UP</small><div style="color:#aaa;font-size:11px;margin-top:14px">PRIX</div><div class="price">6 900 <span>Ar</span></div><button class="add" onclick="order('Level up 350 - 6900 Ar')">+ AJOUTER</button></div>
-<div class="card"><span class="hot">HOT</span><h4>💎 1270</h4><small>LEVEL UP</small><div style="color:#aaa;font-size:11px;margin-top:14px">PRIX</div><div class="price">26 000 <span>Ar</span></div><button class="add" onclick="order('Level up 1270 - 26000 Ar')">+ AJOUTER</button></div>
-</div>
-<div id="abo" class="grid" style="display:none">
-<div class="card"><h4>📅 Weekly</h4><small>MEMBERSHIP</small><div style="color:#aaa;font-size:11px;margin-top:14px">PRIX</div><div class="price">8 500 <span>Ar</span></div><button class="add" onclick="order('Weekly - 8500 Ar')">+ AJOUTER</button></div>
-<div class="card"><h4>📅 Monthly</h4><small>MEMBERSHIP</small><div style="color:#aaa;font-size:11px;margin-top:14px">PRIX</div><div class="price">28 000 <span>Ar</span></div><button class="add" onclick="order('Monthly - 28000 Ar')">+ AJOUTER</button></div>
-</div>
-</div>
+<!DOCTYPE html><html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>MARKET & STORE SHOP</title><style>*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}body{background:#070b1a;color:#fff;padding-bottom:220px}header{background:#0d1228;padding:12px;display:flex;justify-content:space-between;align-items:center}.logo b{font-size:17px}.logo b span{color:#00c6ff}.logo small{color:#00ff7f;font-size:11px}.banner{margin:12px;border-radius:18px;height:160px;background:linear-gradient(135deg,#ff2d00,#ff8a00);display:flex;align-items:flex-end;padding:12px}.banner div{background:rgba(0,0,0,.7);padding:12px;border-radius:12px;display:flex;gap:10px;align-items:center;width:100%}.step{margin:14px}.step h3{margin-bottom:10px}.step h3 b{background:#7b2ff7;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;margin-right:6px}.box{background:#141a35;padding:12px;border-radius:14px;display:flex;gap:8px}.box input{flex:1;background:#070b1a;border:1px solid #2a3560;color:#fff;padding:14px;border-radius:10px;min-width:0}.box button{background:linear-gradient(90deg,#00c6ff,#7b2ff7);color:#fff;border:0;padding:0 16px;border-radius:10px;font-weight:bold}.tabs{display:flex;gap:8px;overflow-x:auto}.tabs button{background:#141a35;color:#aaa;border:1px solid #2a3560;padding:10px 16px;border-radius:20px;font-weight:bold;white-space:nowrap}.tabs .active{background:linear-gradient(90deg,#00c6ff,#7b2ff7);color:#fff}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.card{background:#1a2145;border:1px solid #2a3560;border-radius:16px;padding:12px;position:relative}.card .hot{position:absolute;top:10px;right:10px;background:#00a651;padding:4px 8px;border-radius:10px;font-size:10px}.card h4{font-size:24px;margin-top:26px}.card small{background:#0a4d2a;padding:4px 9px;border-radius:10px;color:#7dffb0}.price{font-size:22px;font-weight:900;margin-top:12px}.add{width:100%;margin-top:10px;background:#1a2145;border:1px solid #2a3560;color:#fff;padding:11px;border-radius:10px;font-weight:bold}nav{position:fixed;bottom:10px;left:10px;right:10px;background:#0d1228;border:1px solid #2a3560;border-radius:16px;display:flex;justify-content:space-around;padding:8px}nav a{text-decoration:none;color:#888;font-size:12px;text-align:center;padding:6px 10px;border-radius:12px}nav a.active{background:linear-gradient(90deg,#00c6ff,#7b2ff7);color:#fff}</style></head><body>
+<header><div class="logo"><b>MARKET & <span>STORE SHOP</span></b><br><small>● En ligne</small></div><div>⬇️ 🔔 ⚙️</div></header>
+<div class="banner"><div><span style="font-size:30px">🔥</span><div><h2>FREE FIRE</h2><p>⚡ Livraison en 1 à 10 min</p></div></div></div>
+<div class="step"><h3><b>1</b> Connexion joueur</h3><div class="box"><input id="uid" placeholder="Entrez votre ID joueur"><button onclick="checkUID()">Connexion</button></div><p id="m" style="font-size:12px;color:#7dffb0;margin-top:6px"></p>
+<h3 style="margin-top:18px"><b>2</b> Choisissez vos offres</h3><div class="tabs"><button class="active" onclick="showTab('t',this)">• TOP UP</button><button onclick="showTab('l',this)">LEVEL UP</button><button onclick="showTab('a',this)">ABONNEMENT</button></div>
+<div id="t" class="grid">
+<div class="card"><span class="hot">HOT</span><h4>💎 110</h4><small>(100+10)</small><div class="price">4 800 Ar</div><button class="add" onclick="order('110 Diamants - 4800 Ar')">+ AJOUTER</button></div>
+<div class="card"><h4>💎 231</h4><small>(210+21)</small><div class="price">9 800 Ar</div><button class="add" onclick="order('231 Diamants - 9800 Ar')">+ AJOUTER</button></div>
+<div class="card"><h4>💎 341</h4><small>(310+31)</small><div class="price">14 700 Ar</div><button class="add" onclick="order('341 Diamants - 14700 Ar')">+ AJOUTER</button></div>
+<div class="card"><h4>💎 583</h4><small>(530+53)</small><div class="price">25 500 Ar</div><button class="add" onclick="order('583 Diamants - 25500 Ar')">+ AJOUTER</button></div></div>
+<div id="l" class="grid" style="display:none">
+<div class="card"><h4>💎 120</h4><small>LEVEL UP</small><div class="price">3 900 Ar</div><button class="add" onclick="order('Level up 120 - 3900 Ar')">+ AJOUTER</button></div>
+<div class="card"><h4>💎 200</h4><small>LEVEL UP</small><div class="price">4 900 Ar</div><button class="add" onclick="order('Level up 200 - 4900 Ar')">+ AJOUTER</button></div>
+<div class="card"><h4>💎 350</h4><small>LEVEL UP</small><div class="price">6 900 Ar</div><button class="add" onclick="order('Level up 350 - 6900 Ar')">+ AJOUTER</button></div>
+<div class="card"><span class="hot">HOT</span><h4>💎 1270</h4><small>LEVEL UP</small><div class="price">26 000 Ar</div><button class="add" onclick="order('Level up 1270 - 26000 Ar')">+ AJOUTER</button></div></div>
+<div id="a" class="grid" style="display:none">
+<div class="card"><h4>📅 Weekly</h4><small>MEMBERSHIP</small><div class="price">8 500 Ar</div><button class="add" onclick="order('Weekly - 8500 Ar')">+ AJOUTER</button></div>
+<div class="card"><h4>📅 Monthly</h4><small>MEMBERSHIP</small><div class="price">28 000 Ar</div><button class="add" onclick="order('Monthly - 28000 Ar')">+ AJOUTER</button></div></div></div>
+<div style="height:140px"></div>
 <nav><a class="active" href="#">🏠<br>Accueil</a><a href="#">🛒<br>Panier</a><a href="#">🕒<br>Historique</a><a href="#">✉️<br>Messages</a><a href="#">👤<br>Compte</a></nav>
-<script>
-function checkUID(){let u=document.getElementById('uid').value;document.getElementById('uidmsg').innerText=u?'✅ ID '+u+' enregistré. Choisissez votre offre.':'⚠️ Entrez votre ID d\'abord';}
-function showTab(id,btn){['topup','level','abo'].forEach(x=>document.getElementById(x).style.display='none');document.getElementById(id).style.display='grid';document.querySelectorAll('.tabs button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');}
-function order(pack){let uid=document.getElementById('uid').value||'...';let msg='Bonjour MARKET & STORE SHOP, je veux commander : '+pack+' | Mon UID : '+uid;window.open('https://wa.me/261340000000?text='+encodeURIComponent(msg),'_blank');}
-</script>
-</body>
-  </html>
+<script>function checkUID(){let u=document.getElementById('uid').value;document.getElementById('m').innerText=u?'✅ ID '+u+' enregistré':'⚠️ Entrez votre ID'}function showTab(id,b){['t','l','a'].forEach(x=>document.getElementById(x).style.display='none');document.getElementById(id).style.display='grid';document.querySelectorAll('.tabs button').forEach(x=>x.classList.remove('active'));b.classList.add('active')}function order(p){let u=document.getElementById('uid').value||'...';window.open('https://wa.me/261340000000?text='+encodeURIComponent('Bonjour MARKET & STORE SHOP, je veux : '+p+' | UID : '+u),'_blank')}</script>
+</body></html>
