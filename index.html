@@ -3,105 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MARKET AND STORE SHOP</title>
+<title>Market Store Shop - Top Up</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
-body{background:#070b1a;color:#fff;padding-bottom:115px}
-header{background:#0d1228;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:50}
-.logo{display:flex;align-items:center;gap:9px}
-.li{width:44px;height:44px;background:linear-gradient(135deg,#00c6ff,#7b2ff7);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:24px}
-.logo b{font-size:18px}.logo b span{color:#00c6ff}.logo small{color:#00ff7f;font-size:12px}
-.tb{display:flex;gap:8px}.tb span{width:40px;height:40px;background:#1a2145;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px}.tb .dl{background:linear-gradient(90deg,#00c6ff,#7b2ff7)}
-.banner{margin:12px;border-radius:20px;height:280px;background:linear-gradient(135deg,#ff2d00,#ff8a00,#2b1055);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-.bt{display:flex;justify-content:space-between;padding:12px}.pill{background:rgba(0,0,0,.55);padding:8px 13px;border-radius:20px;font-size:12px;font-weight:bold}.pill.o{background:#ff6a00}
-.bm{text-align:center;font-size:65px;line-height:1.1}.bm small{font-size:12px;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:20px}
-.bb{padding:12px;display:flex;gap:11px;align-items:center;background:linear-gradient(transparent,rgba(0,0,0,.9))}
-.gi{width:64px;height:64px;border-radius:16px;background:linear-gradient(135deg,#ff2d00,#ffd400);display:flex;align-items:center;justify-content:center;font-size:34px;border:2px solid #fff;flex-shrink:0}
-.bb h2{font-size:23px}.bb p{font-size:13px;color:#ddd}
-.step{margin:14px}.step h3{font-size:18px;margin-bottom:10px}.step h3 b{background:#7b2ff7;width:27px;height:27px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;margin-right:7px}
-.box{background:#141a35;padding:12px;border-radius:14px;display:flex;gap:8px;border:1px solid #2a3560}.box input{flex:1;background:#070b1a;border:1px solid #2a3560;color:#fff;padding:14px;border-radius:10px;min-width:0}.box button{background:linear-gradient(90deg,#00c6ff,#7b2ff7);color:#fff;border:0;padding:0 16px;border-radius:10px;font-weight:bold}
-.tabs{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.tabs button{background:#141a35;color:#aaa;border:1px solid #2a3560;padding:11px 16px;border-radius:20px;font-weight:bold;white-space:nowrap}.tabs .active{background:linear-gradient(90deg,#00c6ff,#7b2ff7);color:#fff}
-.aff{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-top:12px;color:#aaa;font-size:12px;font-weight:bold}.aff button{background:#141a35;border:1px solid #2a3560;color:#fff;padding:8px 10px;border-radius:10px}.aff button.on{background:linear-gradient(90deg,#00c6ff,#7b2ff7)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}.grid.list{grid-template-columns:1fr}
-.card{background:linear-gradient(180deg,#1a2145,#0d1228);border:1px solid #2a3560;border-radius:18px;padding:13px;position:relative}.card .hot{position:absolute;top:11px;right:11px;background:#00a651;padding:5px 10px;border-radius:10px;font-size:11px;font-weight:bold}.card .mini{width:42px;height:42px;background:#0d1228;border:1px solid #2a3560;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px}
-.card h4{font-size:27px;margin-top:12px}.card small{background:#0a4d2a;padding:5px 10px;border-radius:10px;color:#7dffb0;display:inline-block;margin-top:5px}.pl{font-size:11px;color:#aaa;margin-top:14px}.price{font-size:24px;font-weight:900}.price span{font-size:13px}.old{font-size:12px;color:#888;margin-top:4px}.old b{color:#ff5a5a;background:#3a1010;padding:2px 7px;border-radius:8px;margin-left:6px}
-.add{width:100%;margin-top:12px;background:#1a2145;border:1px solid #2a3560;color:#fff;padding:12px;border-radius:11px;font-weight:bold}.add.done{background:#00a651}
-.cartbox{margin:14px;background:#0d1228;border:1px solid #2a3560;border-radius:16px;padding:14px;display:none}.cartbox li{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #1a2145;font-size:14px}.total{display:flex;justify-content:space-between;font-weight:900;font-size:18px;margin:12px 0}.btn-order{width:100%;background:#00c853;color:#fff;border:0;padding:14px;border-radius:12px;font-weight:900}
-.footer{margin:18px 14px 12px;background:#0d1228;border-radius:16px;padding:18px;border:1px solid #2a3560}.footer h2 span{color:#00c6ff}.footer p{color:#aaa;font-size:13px;margin:10px 0;line-height:1.5}.pay{display:flex;gap:8px}.pay div{background:#fff;color:#000;padding:9px 13px;border-radius:10px;font-weight:900}.flink{margin-top:18px;display:flex;flex-direction:column;gap:16px}.flink a{color:#fff;text-decoration:none}.flink a.blue{color:#00c6ff}
-.support{margin-top:22px}.support small{color:#00c6ff;font-weight:900}.support h3{font-size:21px;margin:7px 0}.support p{color:#aaa;font-size:13px}
-.btn-fb{display:block;text-align:center;background:#16204a;border:1px solid #2a3560;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:14px}.btn-wa{display:block;text-align:center;background:#00c853;color:#fff;padding:14px;border-radius:12px;text-decoration:none;font-weight:bold;margin-top:10px}.copy{color:#666;font-size:11px;text-align:center;margin:16px 0 6px}
-nav{position:fixed;bottom:10px;left:10px;right:10px;background:#0d1228;border:1px solid #2a3560;border-radius:16px;display:flex;justify-content:space-around;padding:8px;z-index:50}nav a{text-decoration:none;color:#888;font-size:12px;text-align:center;padding:6px 10px;border-radius:12px}nav a.active{background:linear-gradient(90deg,#00c6ff,#7b2ff7);color:#fff}
+body{font-family:Arial,sans-serif;margin:0;background:#f8f9fb;padding-bottom:80px}
+.header{display:flex;align-items:center;justify-content:space-between;padding:12px;background:#fff}
+.logo{font-weight:bold;font-size:18px;color:#0a2a6b}
+.badge{font-size:11px;color:green}
+.balance{background:#eef2ff;padding:6px 12px;border-radius:20px;font-weight:bold}
+h2{padding:0 15px;margin:15px 0 5px}
+p{padding:0 15px;color:#777;margin:0 0 15px;font-size:14px}
+.tabs{display:flex;gap:10px;padding:0 15px}
+.tabs button{border:0;padding:10px 15px;border-radius:20px;background:#e9edf3;font-weight:bold}
+.tabs button.active{background:#fff;box-shadow:0 2px 5px #ccc}
+.search{margin:15px;padding:12px;background:#fff;border-radius:15px;box-shadow:0 2px 8px #eee}
+.search input{border:0;outline:none;width:100%;font-size:15px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
+.card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 2px 8px #eee}
+.card img{width:100%;height:140px;object-fit:cover}
+.card b{display:block;padding:8px 10px 2px}
+.card span{font-size:12px;color:green;padding:0 10px 10px;display:block}
+.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;box-shadow:0 -2px 10px #ddd}
+.nav a{text-decoration:none;color:#333;font-size:12px;text-align:center}
 </style>
 </head>
 <body>
-<header><div class="logo"><div class="li">🛒</div><div><b>MARKET AND <span>STORE SHOP</span></b><br><small>● En ligne</small></div></div><div class="tb"><span class="dl">⬇️</span><span>🔔</span><span onclick="showCart()">🛒</span><span>⚙️</span></div></header>
-<div class="banner"><div class="bt"><span class="pill">⬅ ACCUEIL</span><span class="pill o">MYSTERY SHOP</span></div><div class="bm">🔥 🎮 ❄️<br><small>❄️ WINTER EVENT - FREE FIRE ❄️</small></div><div class="bb"><div class="gi">🔥</div><div><h2>FREE FIRE</h2><p>⚡ Livraison en 1 a 10 min</p></div></div></div>
-<div class="step"><h3><b>1</b> Connexion joueur</h3><div class="box"><input id="uid" placeholder="Entrez votre ID joueur"><button onclick="checkUID()">Connexion</button></div><p id="uidmsg" style="color:#7dffb0;font-size:12px;margin-top:6px"></p>
-<h3 style="margin-top:18px"><b>2</b> Choisissez vos offres</h3><div class="tabs"><button class="active" onclick="showTab('t',this)">• TOP UP</button><button onclick="showTab('l',this)">LEVEL UP</button><button onclick="showTab('a',this)">ABONNEMENT</button><button onclick="showTab('s',this)">TOP UP (SIMPLE)</button></div>
-<div class="aff">AFFICHAGE <button id="btnGrid" class="on" onclick="setView('grid')">⊞</button><button id="btnList" onclick="setView('list')">☰</button></div>
-<div id="t" class="grid">
-<div class="card"><span class="hot">HOT</span><div class="mini">💎</div><h4>💎 110</h4><small>(100 + 10)</small><div class="pl">PRIX</div><div class="price">4 470 <span>Ar</span></div><div class="old"><s>4 650 Ar</s><b>-4%</b></div><button class="add" onclick="addToCart(this,'110 Diamants',4470)">+ AJOUTER</button></div>
-<div class="card"><div class="mini">💎</div><h4>💎 231</h4><small>(210 + 21)</small><div class="pl">PRIX</div><div class="price">9 150 <span>Ar</span></div><div class="old"><s>9 300 Ar</s><b>-2%</b></div><button class="add" onclick="addToCart(this,'231 Diamants',9150)">+ AJOUTER</button></div>
-<div class="card"><div class="mini">💎</div><h4>💎 341</h4><small>(310 + 31)</small><div class="pl">PRIX</div><div class="price">13 400 <span>Ar</span></div><div class="old"><s>13 800 Ar</s><b>-3%</b></div><button class="add" onclick="addToCart(this,'341 Diamants',13400)">+ AJOUTER</button></div>
-<div class="card"><div class="mini">💎</div><h4>💎 583</h4><small>(530 + 53)</small><div class="pl">PRIX</div><div class="price">23 500 <span>Ar</span></div><div class="old"><s>24 000 Ar</s><b>-2%</b></div><button class="add" onclick="addToCart(this,'583 Diamants',23500)">+ AJOUTER</button></div>
-</div><div class="carte"><div class="mini">💎</div><h4>💎 814</h4><small>(740 + 74)</small><div class="pl">PRIX</div><div class="price">35 000 <span>Ar</span></div><button class="add" onclick="addToCart(this,'814 Diamants',35000)">+ AJOUTER</button></div>
-<div class="carte"><div class="mini">💎</div><h4>💎 1188</h4><small>(1080 + 108)</small><div class="pl">PRIX</div><div class="price">48 000 <span>Ar</span></div><button class="add" onclick="addToCart(this,'1188 Diamants',48000)">+ AJOUTER</button></div>
-<div class="carte"><span class="hot">HOT</span><div class="mini">💎</div><h4>💎 2420</h4><small>(2200 + 220)</small><div class="pl">PRIX</div><div class="price">94 000 <span>Ar</span></div><button class="add" onclick="addToCart(this,'2420 Diamants',94000)">+ AJOUTER</button></div>
-<div class="carte"><div class="mini">💎</div><h4>💎 4800</h4><small>(4400 + 400)</small><div class="pl">PRIX</div><div class="price">185 000 <span>Ar</span></div><button class="add" onclick="addToCart(this,'4800 Diamants',185000)">+ AJOUTER</button></div>
-<div id="l" class="grid" style="display:none">
-<div class="card"><div class="mini">💎</div><h4>💎 120</h4><small>LEVEL UP</small><div class="pl">PRIX</div><div class="price">3 900 <span>Ar</span></div><button class="add" onclick="addToCart(this,'Level up 120',3900)">+ AJOUTER</button></div>
-<div class="card"><div class="mini">💎</div><h4>💎 200</h4><small>LEVEL UP</small><div class="pl">PRIX</div><div class="price">4 900 <span>Ar</span></div><button class="add" onclick="addToCart(this,'Level up 200',4900)">+ AJOUTER</button></div>
-<div class="card"><div class="mini">💎</div><h4>💎 350</h4><small>LEVEL UP</small><div class="pl">PRIX</div><div class="price">6 900 <span>Ar</span></div><button class="add" onclick="addToCart(this,'Level up 350',6900)">+ AJOUTER</button></div>
-<div class="card"><span class="hot">HOT</span><div class="mini">💎</div><h4>💎 1270</h4><small>LEVEL UP</small><div class="pl">PRIX</div><div class="price">26 000 <span>Ar</span></div><button class="add" onclick="addToCart(this,'Level up 1270',26000)">+ AJOUTER</button></div>
+<div class="header">
+<div><div class="logo">MARKET STORE SHOP</div><div class="badge">● ADMIN EN LIGNE</div></div>
+<div class="balance">+ 0 Ar</div>
 </div>
-<div id="a" class="grid" style="display:none">
-<div class="card"><div class="mini">📅</div><h4>📅 Weekly</h4><small>MEMBERSHIP</small><div class="pl">PRIX</div><div class="price">8 500 <span>Ar</span></div><button class="add" onclick="addToCart(this,'Weekly',8500)">+ AJOUTER</button></div>
-<div class="card"><div class="mini">📅</div><h4>📅 Monthly</h4><small>MEMBERSHIP</small><div class="pl">PRIX</div><div class="price">28 000 <span>Ar</span></div><button class="add" onclick="addToCart(this,'Monthly',28000)">+ AJOUTER</button></div>
+
+<h2>JEUX POPULAIRES</h2>
+<p>Rechargez vos jeux préférés instantanément.</p>
+
+<div class="tabs">
+<button class="active">Top Up</button>
+<button>Cartes Cadeaux</button>
 </div>
-<div id="s" class="grid" style="display:none">
-<div class="card"><div class="mini">💎</div><h4>💎 100</h4><small>SIMPLE</small><div class="pl">PRIX</div><div class="price">4 200 <span>Ar</span></div><button class="add" onclick="addToCart(this,'100 Simple',4200)">+ AJOUTER</button></div>
-<div class="card"><div class="mini">💎</div><h4>💎 310</h4><small>SIMPLE</small><div class="pl">PRIX</div><div class="price">12 900 <span>Ar</span></div><button class="add" onclick="addToCart(this,'310 Simple',12900)">+ AJOUTER</button></div>
+
+<div class="search"><input placeholder="🔍 Rechercher un jeu..."></div>
+
+<div class="grid">
+<a href="https://wa.me/261384058259?text=Salut, je veux acheter Diamants Free Fire" style="text-decoration:none;color:#000">
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/0/0e/Garena_Free_Fire_logo.png">
+<b>Free Fire</b><span>● Recharge Diamonds</span>
 </div>
+</a>
+
+<a href="https://wa.me/261384058259?text=Salut, je veux acheter UC PUBG" style="text-decoration:none;color:#000">
+<div class="card">
+<img src="https://upload.wikimedia.org/wikipedia/en/3/3f/PUBG_Mobile_logo.png">
+<b>PUBG Mobile</b><span>● Recharge UC</span>
 </div>
-<div class="cartbox" id="cartbox"><h3>🛒 Votre Panier</h3><ul id="cartList"></ul><div class="total"><span>Total :</span><span id="cartTotal">0 Ar</span></div><button class="btn-order" onclick="checkout()">✅ COMMANDER VIA WHATSAPP</button></div>
-<div class="footer"><h2>MARKET AND <span>STORE SHOP</span></h2><p>Recharge de jeux mobiles a Madagascar. Paiement local, livraison rapide, suivi de vos commandes.</p><div class="pay"><div>MVola</div><div>Orange Money</div><div>Airtel Money</div></div><div class="flink"><a href="#" onclick="showCart();return false">Historique des commandes</a><a href="https://wa.me/261384058259">Messagerie</a><a href="#">Questions et partenaires</a><a class="blue" href="#">Confidentialite</a></div><div class="support"><small>— SUPPORT CLIENT</small><h3>Besoin aide ?</h3><p>Notre equipe est disponible 7j sur 7 pour vous assister. WhatsApp : 038 40 582 59</p></div><a class="btn-fb" href="#">Facebook</a><a class="btn-wa" href="https://wa.me/261384058259">💬 WhatsApp : 038 40 582 59</a><p class="copy">© 2026 MARKET AND STORE SHOP. Tous droits reserves.</p></div>
-<nav><a class="active" href="#">🏠<br>Accueil</a><a href="#" onclick="showCart();return false">🛒<br>Panier</a><a href="#">🕒<br>Historique</a><a href="https://wa.me/261384058259">✉️<br>Messages</a><a href="#">👤<br>Compte</a></nav>
-<script>
-let cart=[];
-function checkUID(){let u=document.getElementById("uid").value;document.getElementById("uidmsg").innerText=u?("ID "+u+" enregistre"):"Entrez votre ID dabord";}
-function showTab(id,b){["t","l","a","s"].forEach(function(x){document.getElementById(x).style.display="none"});document.getElementById(id).style.display="grid";document.querySelectorAll(".tabs button").forEach(function(x){x.classList.remove("active")});b.classList.add("active");}
-function setView(v){document.querySelectorAll(".grid").forEach(function(x){if(v=="list")x.classList.add("list");else x.classList.remove("list")});document.getElementById("btnGrid").classList.toggle("on",v=="grid");document.getElementById("btnList").classList.toggle("on",v=="list");}
-function addToCart(btn,name,price){cart.push({name:name,price:price});btn.innerText="✅ AJOUTE";btn.classList.add("done");setTimeout(function(){btn.innerText="+ AJOUTER";btn.classList.remove("done")},1200);updateCart();document.getElementById("cartbox").style.display="block";document.getElementById("cartbox").scrollIntoView({behavior:"smooth"});}
-function updateCart(){let list=document.getElementById("cartList");list.innerHTML="";let total=0;cart.forEach(function(c){total+=c.price;list.innerHTML+="<li><span>"+c.name+"</span><b>"+c.price+" Ar</b></li>";});document.getElementById("cartTotal").innerText=total+" Ar";}
-function showCart(){if(cart.length==0){alert("Panier vide");return;}document.getElementById("cartbox").style.display="block";document.getElementById("cartbox").scrollIntoView({behavior:"smooth"});}
-function checkout(){if(cart.length==0){alert("Panier vide");return;}let uid=document.getElementById("uid").value||"Non saisi";let total=0;let txt="Bonjour MARKET AND STORE SHOP, je veux commander : ";cart.forEach(function(c){txt+=" - "+c.name+" : "+c.price+" Ar ";total+=c.price;});txt+=" Total : "+total+" Ar UID : "+uid;window.open("https://wa.me/261384058259?text="+encodeURIComponent(txt),"_blank");}
-</script>
+</a>
+</div>
+
+<div class="nav">
+<a href="#">🏠<br>Accueil</a>
+<a href="#">🕒<br>Historique</a>
+<a href="#">👤<br>Compte</a>
+<a href="#">🌙<br>Thème</a>
+<a href="#">💬<br>Support</a>
+</div>
 </body>
-</html>PRIX</div><div class="price">4 900 <span>Ar</span></div><button class="add" onclick="addToCart(this,'Level up 200',4900)">+ AJOUTER</button></div>
-<div class="card"><div class="mini">💎</div><h4>💎 350</h4><small>LEVEL UP</small><div class="pl">PRIX</div><div class="price">6 900 <span>Ar</span></div><button class="add" onclick="addToCart(this,'Level up 350',6900)">+ AJOUTER</button></div>
-<div class="card"><span class="hot">HOT</span><div class="mini">💎</div><h4>💎 1270</h4><small>LEVEL UP</small><div class="pl">PRIX</div><div class="price">26 000 <span>Ar</span></div><button class="add" onclick="addToCart(this,'Level up 1270',26000)">+ AJOUTER</button></div>
-</div>
-<div id="a" class="grid" style="display:none">
-<div class="card"><div class="mini">📅</div><h4>📅 Weekly</h4><small>MEMBERSHIP</small><div class="pl">PRIX</div><div class="price">8 500 <span>Ar</span></div><button class="add" onclick="addToCart(this,'Weekly',8500)">+ AJOUTER</button></div>
-<div class="card"><div class="mini">📅</div><h4>📅 Monthly</h4><small>MEMBERSHIP</small><div class="pl">PRIX</div><div class="price">28 000 <span>Ar</span></div><button class="add" onclick="addToCart(this,'Monthly',28000)">+ AJOUTER</button></div>
-</div>
-<div id="s" class="grid" style="display:none">
-<div class="card"><div class="mini">💎</div><h4>💎 100</h4><small>SIMPLE</small><div class="pl">PRIX</div><div class="price">4 200 <span>Ar</span></div><button class="add" onclick="addToCart(this,'100 Simple',4200)">+ AJOUTER</button></div>
-<div class="card"><div class="mini">💎</div><h4>💎 310</h4><small>SIMPLE</small><div class="pl">PRIX</div><div class="price">12 900 <span>Ar</span></div><button class="add" onclick="addToCart(this,'310 Simple',12900)">+ AJOUTER</button></div>
-</div>
-</div>
-<div class="cartbox" id="cartbox"><h3>🛒 Votre Panier</h3><ul id="cartList"></ul><div class="total"><span>Total :</span><span id="cartTotal">0 Ar</span></div><button class="btn-order" onclick="checkout()">✅ COMMANDER VIA WHATSAPP</button></div>
-<div class="footer"><h2>MARKET AND <span>STORE SHOP</span></h2><p>Recharge de jeux mobiles a Madagascar. Paiement local, livraison rapide, suivi de vos commandes.</p><div class="pay"><div>MVola</div><div>Orange Money</div><div>Airtel Money</div></div><div class="flink"><a href="#" onclick="showCart();return false">Historique des commandes</a><a href="https://wa.me/261384058259">Messagerie</a><a href="#">Questions et partenaires</a><a class="blue" href="#">Confidentialite</a></div><div class="support"><small>— SUPPORT CLIENT</small><h3>Besoin aide ?</h3><p>Notre equipe est disponible 7j sur 7 pour vous assister. WhatsApp : 038 40 582 59</p></div><a class="btn-fb" href="#">Facebook</a><a class="btn-wa" href="https://wa.me/261384058259">💬 WhatsApp : 038 40 582 59</a><p class="copy">© 2026 MARKET AND STORE SHOP. Tous droits reserves.</p></div>
-<nav><a class="active" href="#">🏠<br>Accueil</a><a href="#" onclick="showCart();return false">🛒<br>Panier</a><a href="#">🕒<br>Historique</a><a href="https://wa.me/261384058259">✉️<br>Messages</a><a href="#">👤<br>Compte</a></nav>
-<script>
-let cart=[];
-function checkUID(){let u=document.getElementById("uid").value;document.getElementById("uidmsg").innerText=u?("ID "+u+" enregistre"):"Entrez votre ID dabord";}
-function showTab(id,b){["t","l","a","s"].forEach(function(x){document.getElementById(x).style.display="none"});document.getElementById(id).style.display="grid";document.querySelectorAll(".tabs button").forEach(function(x){x.classList.remove("active")});b.classList.add("active");}
-function setView(v){document.querySelectorAll(".grid").forEach(function(x){if(v=="list")x.classList.add("list");else x.classList.remove("list")});document.getElementById("btnGrid").classList.toggle("on",v=="grid");document.getElementById("btnList").classList.toggle("on",v=="list");}
-function addToCart(btn,name,price){cart.push({name:name,price:price});btn.innerText="✅ AJOUTE";btn.classList.add("done");setTimeout(function(){btn.innerText="+ AJOUTER";btn.classList.remove("done")},1200);updateCart();document.getElementById("cartbox").style.display="block";document.getElementById("cartbox").scrollIntoView({behavior:"smooth"});}
-function updateCart(){let list=document.getElementById("cartList");list.innerHTML="";let total=0;cart.forEach(function(c){total+=c.price;list.innerHTML+="<li><span>"+c.name+"</span><b>"+c.price+" Ar</b></li>";});document.getElementById("cartTotal").innerText=total+" Ar";}
-function showCart(){if(cart.length==0){alert("Panier vide");return;}document.getElementById("cartbox").style.display="block";document.getElementById("cartbox").scrollIntoView({behavior:"smooth"});}
-function checkout(){if(cart.length==0){alert("Panier vide");return;}let uid=document.getElementById("uid").value||"Non saisi";let total=0;let txt="Bonjour MARKET AND STORE SHOP, je veux commander : ";cart.forEach(function(c){txt+=" - "+c.name+" : "+c.price+" Ar ";total+=c.price;});txt+=" Total : "+total+" Ar UID : "+uid;window.open("https://wa.me/261384058259?text="+encodeURIComponent(txt),"_blank");}
-</script>
-</body>
-                                                                                                                                                                                                                                                                                                   </html>
+  </html>
