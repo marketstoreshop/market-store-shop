@@ -3,67 +3,104 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Market Store Shop - Top Up</title>
+<title>Market Store Shop</title>
 <style>
 body{font-family:Arial,sans-serif;margin:0;background:#f8f9fb;padding-bottom:80px}
-.header{display:flex;align-items:center;justify-content:space-between;padding:12px;background:#fff}
+.header{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#fff}
 .logo{font-weight:bold;font-size:18px;color:#0a2a6b}
 .badge{font-size:11px;color:green}
 .balance{background:#eef2ff;padding:6px 12px;border-radius:20px;font-weight:bold}
 h2{padding:0 15px;margin:15px 0 5px}
 p{padding:0 15px;color:#777;margin:0 0 15px;font-size:14px}
-.tabs{display:flex;gap:10px;padding:0 15px}
-.tabs button{border:0;padding:10px 15px;border-radius:20px;background:#e9edf3;font-weight:bold}
-.tabs button.active{background:#fff;box-shadow:0 2px 5px #ccc}
 .search{margin:15px;padding:12px;background:#fff;border-radius:15px;box-shadow:0 2px 8px #eee}
 .search input{border:0;outline:none;width:100%;font-size:15px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
-.card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 2px 8px #eee}
-.card img{width:100%;height:160px;object-fit:cover;background:#0a2a6b;display:block}
+.card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 2px 8px #eee;cursor:pointer}
+.card img{width:100%;height:160px;object-fit:cover;display:block}
 .card b{display:block;padding:8px 10px 2px}
 .card span{font-size:12px;color:green;padding:0 10px 10px;display:block}
 .nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;box-shadow:0 -2px 10px #ddd}
 .nav a{text-decoration:none;color:#333;font-size:12px;text-align:center}
+.back{margin:15px;padding:10px;border:0;background:#eee;border-radius:10px;font-weight:bold}
+.price{background:#fff;margin:10px 15px;padding:15px;border-radius:15px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px #eee}
+.price b{font-size:16px}
+.price small{color:#777}
+.buy{background:#25D366;color:#fff;border:0;padding:10px 15px;border-radius:20px;font-weight:bold}
+.title-box{padding:0 15px}
+.title-box img{width:100%;height:180px;object-fit:cover;border-radius:15px}
+.hidden{display:none}
+input{width:calc(100% - 30px);margin:10px 15px;padding:13px;border:1px solid #ddd;border-radius:12px;font-size:15px}
 </style>
 </head>
 <body>
-<div class="header">
-<div><div class="logo">MARKET STORE SHOP</div><div class="badge">● ADMIN EN LIGNE</div></div>
-<div class="balance">+ 0 Ar</div>
-</div>
 
+<div id="home">
+<div class="header"><div><div class="logo">MARKET STORE SHOP</div><div class="badge">● ADMIN EN LIGNE</div></div><div class="balance">+ 0 Ar</div></div>
 <h2>JEUX POPULAIRES</h2>
 <p>Rechargez vos jeux préférés instantanément.</p>
-
-<div class="tabs">
-<button class="active">Top Up</button>
-<button>Cartes Cadeaux</button>
-</div>
-
 <div class="search"><input placeholder="🔍 Rechercher un jeu..."></div>
-
 <div class="grid">
-<a href="https://wa.me/261384058259?text=Salut, je veux acheter Diamants Free Fire" style="text-decoration:none;color:#000">
-<div class="card">
+<div class="card" onclick="showFF()">
 <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&q=80">
 <b>Free Fire</b><span>● Recharge Diamonds</span>
 </div>
-</a>
-
-<a href="https://wa.me/261384058259?text=Salut, je veux acheter UC PUBG" style="text-decoration:none;color:#000">
-<div class="card">
+<div class="card" onclick="alert('Bientôt disponible')">
 <img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=800&q=80">
 <b>PUBG Mobile</b><span>● Recharge UC</span>
 </div>
-</a>
+</div>
+</div>
+
+<div id="ffpage" class="hidden">
+<button class="back" onclick="goHome()">← Retour</button>
+<div class="title-box">
+<img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&q=80">
+<h2>Free Fire - Diamants</h2>
+<p>Choisissez un pack, puis entrez votre ID.</p>
+</div>
+<input id="ffid" placeholder="Entrez votre ID Free Fire ici...">
+<div id="packs"></div>
 </div>
 
 <div class="nav">
-<a href="#">🏠<br>Accueil</a>
+<a href="#" onclick="goHome()">🏠<br>Accueil</a>
 <a href="#">🕒<br>Historique</a>
 <a href="#">👤<br>Compte</a>
 <a href="#">🌙<br>Thème</a>
 <a href="#">💬<br>Support</a>
 </div>
+
+<script>
+let packs=[
+{name:"100 Diamants",price:"5 000 Ar"},
+{name:"210 Diamants",price:"10 000 Ar"},
+{name:"310 Diamants",price:"15 000 Ar"},
+{name:"520 Diamants",price:"24 000 Ar"},
+{name:"1060 Diamants",price:"46 000 Ar"},
+{name:"2180 Diamants",price:"90 000 Ar"},
+{name:"Weekly Membership",price:"12 000 Ar"},
+{name:"Monthly Membership",price:"55 000 Ar"}
+];
+function showFF(){
+document.getElementById('home').classList.add('hidden');
+document.getElementById('ffpage').classList.remove('hidden');
+let html="";
+packs.forEach(p=>{
+html+=`<div class="price"><div><b>💎 ${p.name}</b><br><small>${p.price}</small></div><button class="buy" onclick="buy('${p.name}')">Acheter</button></div>`;
+});
+document.getElementById('packs').innerHTML=html;
+window.scrollTo(0,0);
+}
+function goHome(){
+document.getElementById('ffpage').classList.add('hidden');
+document.getElementById('home').classList.remove('hidden');
+}
+function buy(pack){
+let id=document.getElementById('ffid').value;
+if(!id){alert('Ampidiro aloha ny ID Free Fire-nao!');return;}
+let msg=`Salut Market Store Shop, je veux acheter ${pack} - ID Free Fire: ${id}`;
+window.open(`https://wa.me/261384058259?text=${encodeURIComponent(msg)}`,'_blank');
+}
+</script>
 </body>
-  </html>
+</html>
