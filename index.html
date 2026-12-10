@@ -2,105 +2,149 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Market Store Shop</title>
 <style>
-body{font-family:Arial,sans-serif;margin:0;background:#f8f9fb;padding-bottom:80px}
-.header{display:flex;justify-content:space-between;align-items:center;padding:12px;background:#fff}
-.logo{font-weight:bold;font-size:18px;color:#0a2a6b}
-.badge{font-size:11px;color:green}
-.balance{background:#eef2ff;padding:6px 12px;border-radius:20px;font-weight:bold}
-h2{padding:0 15px;margin:15px 0 5px}
-p{padding:0 15px;color:#777;margin:0 0 15px;font-size:14px}
-.search{margin:15px;padding:12px;background:#fff;border-radius:15px;box-shadow:0 2px 8px #eee}
-.search input{border:0;outline:none;width:100%;font-size:15px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0 15px}
-.card{background:#fff;border-radius:15px;overflow:hidden;box-shadow:0 2px 8px #eee;cursor:pointer}
-.card img{width:100%;height:160px;object-fit:cover;display:block}
-.card b{display:block;padding:8px 10px 2px}
-.card span{font-size:12px;color:green;padding:0 10px 10px;display:block}
-.nav{position:fixed;bottom:0;left:0;right:0;background:#fff;display:flex;justify-content:space-around;padding:10px;box-shadow:0 -2px 10px #ddd}
-.nav a{text-decoration:none;color:#333;font-size:12px;text-align:center}
-.back{margin:15px;padding:10px;border:0;background:#eee;border-radius:10px;font-weight:bold}
-.price{background:#fff;margin:10px 15px;padding:15px;border-radius:15px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 2px 8px #eee}
-.price b{font-size:16px}
-.price small{color:#777}
-.buy{background:#25D366;color:#fff;border:0;padding:10px 15px;border-radius:20px;font-weight:bold}
-.title-box{padding:0 15px}
-.title-box img{width:100%;height:180px;object-fit:cover;border-radius:15px}
+:root{--bg:#f4f6fb;--card:#fff;--text:#111827;--muted:#6b7280;--brand:#0b2a6f;--accent:#16a34a;--chip:#e5e9f2;--shadow:0 2px 10px rgba(15,23,42,.08)}
+body.dark{--bg:#0e1424;--card:#171f35;--text:#f1f5f9;--muted:#9aa6bd;--brand:#8fb0ff;--accent:#4ade80;--chip:#222c47;--shadow:0 2px 10px rgba(0,0,0,.4)}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:84px}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--card);position:sticky;top:0;z-index:5;box-shadow:var(--shadow)}
+h1{font-size:19px;color:var(--brand)}
+.status{font-size:12px;color:var(--accent);margin-top:2px}
+.wallet{display:flex;align-items:center;gap:8px;background:var(--chip);border-radius:999px;padding:6px 6px 6px 14px;font-weight:700}
+.wallet button{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px}
+main{padding:18px 16px}
+h2{font-size:26px}
+.sub{color:var(--muted);margin:4px 0 14px}
+.tabs{display:flex;gap:10px;margin-bottom:14px}
+.tab{border:0;background:var(--chip);color:var(--text);padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px}
+.tab.on{background:var(--brand);color:#fff}
+.search{width:100%;padding:14px 16px;border:0;border-radius:14px;background:var(--card);color:var(--text);font-size:16px;box-shadow:var(--shadow);margin-bottom:16px;outline:none}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;border:0;text-align:left;color:inherit;padding:0}
+.card .img{height:130px;display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff}
+.card .img img{width:100%;height:100%;object-fit:cover;display:block}
+.card .t{padding:10px 12px 12px}
+.card b{display:block;font-size:16px}
+.card small{color:var(--accent);font-weight:600}
+.card em{display:block;font-style:normal;color:var(--muted);font-size:12px;margin-top:3px}
+.trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
+.trust span{background:var(--card);border-radius:999px;padding:8px 12px;font-size:13px;box-shadow:var(--shadow)}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px 0}
 .hidden{display:none}
-input{width:calc(100% - 30px);margin:10px 15px;padding:13px;border:1px solid #ddd;border-radius:12px;font-size:15px}
+.back{border:0;background:var(--chip);color:var(--text);padding:10px 16px;border-radius:12px;font-weight:700;margin-bottom:14px}
+.hero{width:100%;height:170px;object-fit:cover;border-radius:18px;display:block;margin-bottom:12px}
+.idbox{width:100%;padding:14px;border:2px solid var(--chip);border-radius:14px;background:var(--card);color:var(--text);font-size:16px;margin:6px 0 14px;outline:none}
+.idbox:focus{border-color:var(--brand)}
+.price{background:var(--card);margin-bottom:10px;padding:14px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow)}
+.price small{color:var(--muted)}
+.buy{background:#25D366;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:700}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);box-shadow:0 -2px 12px rgba(0,0,0,.08);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{flex:1;border:0;background:none;color:var(--muted);font-size:12px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:20px}
+nav button.on{color:var(--brand);font-weight:700}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--brand);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.toast.show{opacity:1}
 </style>
 </head>
 <body>
+<header>
+  <div><h1>MARKET STORE SHOP</h1><div class="status">● Admin en ligne</div></div>
+  <div class="wallet"><span>0 Ar</span><button onclick="toast('Recharge bientôt disponible')">+ Recharger</button></div>
+</header>
 
-<div id="home">
-<div class="header"><div><div class="logo">MARKET STORE SHOP</div><div class="badge">● ADMIN EN LIGNE</div></div><div class="balance">+ 0 Ar</div></div>
-<h2>JEUX POPULAIRES</h2>
-<p>Rechargez vos jeux préférés instantanément.</p>
-<div class="search"><input placeholder="🔍 Rechercher un jeu..."></div>
-<div class="grid">
-<div class="card" onclick="showFF()">
-<img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&q=80">
-<b>Free Fire</b><span>● Recharge Diamonds</span>
-</div>
-<div class="card" onclick="alert('Bientôt disponible')">
-<img src="https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=800&q=80">
-<b>PUBG Mobile</b><span>● Recharge UC</span>
-</div>
-</div>
-</div>
+<main id="home">
+  <h2>Jeux populaires</h2>
+  <p class="sub">Rechargez vos jeux préférés instantanément.</p>
+  <div class="tabs">
+    <button class="tab on" data-t="topup">🎮 Top Up</button>
+    <button class="tab" data-t="gift">🎁 Cartes Cadeaux</button>
+  </div>
+  <input class="search" id="q" placeholder="🔍 Rechercher un jeu...">
+  <div class="grid" id="grid"></div>
+  <div class="trust">
+    <span>⚡ Livraison instantanée</span><span>📱 Mvola</span><span>🟠 Orange Money</span><span>🔴 Airtel Money</span>
+  </div>
+</main>
 
-<div id="ffpage" class="hidden">
-<button class="back" onclick="goHome()">← Retour</button>
-<div class="title-box">
-<img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&q=80">
-<h2>Free Fire - Diamants</h2>
-<p>Choisissez un pack, puis entrez votre ID.</p>
-</div>
-<input id="ffid" placeholder="Entrez votre ID Free Fire ici...">
-<div id="packs"></div>
-</div>
+<main id="ffpage" class="hidden">
+  <button class="back" onclick="goHome()">← Retour</button>
+  <img class="hero" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&q=80" alt="">
+  <h2>Free Fire - Diamants</h2>
+  <p class="sub">Choisissez un pack, puis entrez votre ID.</p>
+  <input class="idbox" id="ffid" inputmode="numeric" placeholder="Entrez votre ID Free Fire ici...">
+  <div id="packs"></div>
+</main>
 
-<div class="nav">
-<a href="#" onclick="goHome()">🏠<br>Accueil</a>
-<a href="#">🕒<br>Historique</a>
-<a href="#">👤<br>Compte</a>
-<a href="#">🌙<br>Thème</a>
-<a href="#">💬<br>Support</a>
-</div>
+<nav>
+  <button class="on" onclick="goHome()"><span>🏠</span>Accueil</button>
+  <button onclick="toast('Historique vide')"><span>🕒</span>Historique</button>
+  <button onclick="toast('Connexion bientôt disponible')"><span>👤</span>Compte</button>
+  <button onclick="document.body.classList.toggle('dark')"><span>🌙</span>Thème</button>
+  <button onclick="openWA('Salut Market Store Shop, j’ai besoin d’aide.')"><span>💬</span>Support</button>
+</nav>
+<div class="toast" id="toast"></div>
 
 <script>
-let packs=[
-{name:"100 Diamants",price:"5 000 Ar"},
-{name:"210 Diamants",price:"10 000 Ar"},
-{name:"310 Diamants",price:"15 000 Ar"},
-{name:"520 Diamants",price:"24 000 Ar"},
-{name:"1060 Diamants",price:"46 000 Ar"},
-{name:"2180 Diamants",price:"90 000 Ar"},
-{name:"Weekly Membership",price:"12 000 Ar"},
-{name:"Monthly Membership",price:"55 000 Ar"}
+const WA="261384058259";
+const packs=[
+ {name:"100 Diamants",price:"5 000 Ar"},{name:"210 Diamants",price:"10 000 Ar"},
+ {name:"310 Diamants",price:"15 000 Ar"},{name:"520 Diamants",price:"24 000 Ar"},
+ {name:"1060 Diamants",price:"46 000 Ar"},{name:"2180 Diamants",price:"90 000 Ar"},
+ {name:"Weekly Membership",price:"12 000 Ar"},{name:"Monthly Membership",price:"55 000 Ar"}
 ];
+// action:"ff" = misokatra ny pejy Free Fire. Ny hafa = "bientôt disponible".
+const DATA={
+ topup:[
+  {n:"Free Fire",s:"Recharge Diamonds",p:"5 000 Ar",c:"#f97316",i:"🔥",img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&q=80",a:"ff"},
+  {n:"PUBG Mobile",s:"Recharge UC",c:"#ca8a04",i:"🎯",img:"https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=800&q=80"},
+  {n:"Mobile Legends",s:"Recharge Diamonds",c:"#2563eb",i:"⚔️"},
+  {n:"Call of Duty",s:"Recharge CP",c:"#374151",i:"🔫"}
+ ],
+ gift:[
+  {n:"Google Play",s:"Carte cadeau",c:"#16a34a",i:"▶️"},
+  {n:"Steam",s:"Carte cadeau",c:"#1e3a5f",i:"🎲"},
+  {n:"iTunes",s:"Carte cadeau",c:"#db2777",i:"🎵"}
+ ]
+};
+let tab="topup";
+const $=id=>document.getElementById(id), grid=$("grid"), q=$("q");
+
+function render(){
+  const k=q.value.trim().toLowerCase();
+  const list=DATA[tab].filter(g=>g.n.toLowerCase().includes(k));
+  grid.innerHTML=list.length?list.map((g,i)=>`
+    <button class="card" onclick="openGame('${tab}',${DATA[tab].indexOf(g)})">
+      <div class="img" style="background:linear-gradient(135deg,${g.c},#0b1020)">${g.img?`<img src="${g.img}" alt="">`:g.i}</div>
+      <div class="t"><b>${g.n}</b><small>● ${g.s}</small>${g.p?`<em>À partir de ${g.p}</em>`:`<em>Bientôt disponible</em>`}</div>
+    </button>`).join(""):'<div class="empty">Aucun jeu trouvé</div>';
+}
+function openGame(t,i){
+  const g=DATA[t][i];
+  if(g.a==="ff")showFF(); else toast(g.n+" : bientôt disponible");
+}
 function showFF(){
-document.getElementById('home').classList.add('hidden');
-document.getElementById('ffpage').classList.remove('hidden');
-let html="";
-packs.forEach(p=>{
-html+=`<div class="price"><div><b>💎 ${p.name}</b><br><small>${p.price}</small></div><button class="buy" onclick="buy('${p.name}')">Acheter</button></div>`;
-});
-document.getElementById('packs').innerHTML=html;
-window.scrollTo(0,0);
+  $("home").classList.add("hidden");$("ffpage").classList.remove("hidden");
+  $("packs").innerHTML=packs.map(p=>`
+    <div class="price"><div><b>💎 ${p.name}</b><br><small>${p.price}</small></div>
+    <button class="buy" onclick="buy('${p.name}')">Acheter</button></div>`).join("");
+  window.scrollTo(0,0);
 }
-function goHome(){
-document.getElementById('ffpage').classList.add('hidden');
-document.getElementById('home').classList.remove('hidden');
-}
+function goHome(){$("ffpage").classList.add("hidden");$("home").classList.remove("hidden");window.scrollTo(0,0)}
+function openWA(msg){window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank")}
 function buy(pack){
-let id=document.getElementById('ffid').value;
-if(!id){alert('Ampidiro aloha ny ID Free Fire-nao!');return;}
-let msg=`Salut Market Store Shop, je veux acheter ${pack} - ID Free Fire: ${id}`;
-window.open(`https://wa.me/261384058259?text=${encodeURIComponent(msg)}`,'_blank');
+  const id=$("ffid").value.trim();
+  if(!id){toast("Ampidiro aloha ny ID Free Fire-nao!");$("ffid").focus();return}
+  openWA(`Salut Market Store Shop, je veux acheter ${pack} - ID Free Fire: ${id}`);
 }
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on");tab=b.dataset.t;render();
+});
+q.oninput=render;
+let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2000)}
+render();
 </script>
 </body>
 </html>
