@@ -5,146 +5,245 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Market Store Shop</title>
 <style>
-:root{--bg:#f4f6fb;--card:#fff;--text:#111827;--muted:#6b7280;--brand:#0b2a6f;--accent:#16a34a;--chip:#e5e9f2;--shadow:0 2px 10px rgba(15,23,42,.08)}
-body.dark{--bg:#0e1424;--card:#171f35;--text:#f1f5f9;--muted:#9aa6bd;--brand:#8fb0ff;--accent:#4ade80;--chip:#222c47;--shadow:0 2px 10px rgba(0,0,0,.4)}
+:root{--bg:#f3f5fa;--card:#fff;--text:#0f172a;--muted:#64748b;--brand:#0b2a6f;--brand2:#2457d6;--ok:#16a34a;--chip:#e4e9f4;--line:#e2e8f0;--shadow:0 2px 12px rgba(15,23,42,.08);--fs:16px}
+body.dark{--bg:#0b1020;--card:#151d33;--text:#f1f5f9;--muted:#94a3b8;--brand:#9db8ff;--brand2:#3b6df0;--ok:#4ade80;--chip:#202a47;--line:#26314f;--shadow:0 2px 12px rgba(0,0,0,.45)}
 *{box-sizing:border-box;margin:0;padding:0}
+html{font-size:var(--fs)}
 body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--text);padding-bottom:84px}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--card);position:sticky;top:0;z-index:5;box-shadow:var(--shadow)}
-h1{font-size:19px;color:var(--brand)}
-.status{font-size:12px;color:var(--accent);margin-top:2px}
-.wallet{display:flex;align-items:center;gap:8px;background:var(--chip);border-radius:999px;padding:6px 6px 6px 14px;font-weight:700}
-.wallet button{border:0;background:var(--brand);color:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px}
-main{padding:18px 16px}
-h2{font-size:26px}
-.sub{color:var(--muted);margin:4px 0 14px}
-.tabs{display:flex;gap:10px;margin-bottom:14px}
-.tab{border:0;background:var(--chip);color:var(--text);padding:10px 18px;border-radius:999px;font-weight:700;font-size:15px}
-.tab.on{background:var(--brand);color:#fff}
-.search{width:100%;padding:14px 16px;border:0;border-radius:14px;background:var(--card);color:var(--text);font-size:16px;box-shadow:var(--shadow);margin-bottom:16px;outline:none}
+header{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:var(--card);position:sticky;top:0;z-index:5;box-shadow:var(--shadow)}
+h1{font-size:1.15rem;color:var(--brand)}
+.status{font-size:.75rem;color:var(--ok);margin-top:2px}
+.wallet{background:var(--chip);border-radius:999px;padding:8px 14px;font-weight:700;font-size:.9rem}
+main{padding:16px}
+.hidden{display:none!important}
+h2{font-size:1.4rem;margin-bottom:4px}
+h3{font-size:1.05rem;margin:18px 0 8px}
+.sub{color:var(--muted);font-size:.9rem;margin-bottom:12px}
+.hero{border-radius:20px;color:#fff;padding:22px 18px;background:linear-gradient(135deg,#0b2a6f,#2457d6);box-shadow:var(--shadow)}
+.hero h2{font-size:1.5rem}
+.hero p{opacity:.9;margin:6px 0 14px;font-size:.92rem}
+.btn{border:0;background:#fff;color:#0b2a6f;font-weight:800;padding:12px 20px;border-radius:999px;font-size:1rem}
+.btn.p{background:var(--brand2);color:#fff;width:100%;margin-top:12px}
+.btn.g{background:#25D366;color:#fff}
+.badges{display:flex;gap:8px;overflow-x:auto;margin:12px 0}
+.badges span{white-space:nowrap;background:var(--card);padding:8px 12px;border-radius:999px;font-size:.8rem;box-shadow:var(--shadow)}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;border:0;text-align:left;color:inherit;padding:0}
-.card .img{height:130px;display:flex;align-items:center;justify-content:center;font-size:44px;color:#fff}
-.card .img img{width:100%;height:100%;object-fit:cover;display:block}
+.card{background:var(--card);border-radius:18px;overflow:hidden;box-shadow:var(--shadow);border:0;text-align:left;color:inherit;padding:0;position:relative}
+.card img{width:100%;height:125px;object-fit:cover;display:block}
 .card .t{padding:10px 12px 12px}
-.card b{display:block;font-size:16px}
-.card small{color:var(--accent);font-weight:600}
-.card em{display:block;font-style:normal;color:var(--muted);font-size:12px;margin-top:3px}
-.trust{display:flex;gap:8px;flex-wrap:wrap;margin-top:20px}
-.trust span{background:var(--card);border-radius:999px;padding:8px 12px;font-size:13px;box-shadow:var(--shadow)}
-.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:30px 0}
-.hidden{display:none}
-.back{border:0;background:var(--chip);color:var(--text);padding:10px 16px;border-radius:12px;font-weight:700;margin-bottom:14px}
-.hero{width:100%;height:170px;object-fit:cover;border-radius:18px;display:block;margin-bottom:12px}
-.idbox{width:100%;padding:14px;border:2px solid var(--chip);border-radius:14px;background:var(--card);color:var(--text);font-size:16px;margin:6px 0 14px;outline:none}
-.idbox:focus{border-color:var(--brand)}
-.price{background:var(--card);margin-bottom:10px;padding:14px;border-radius:16px;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow)}
-.price small{color:var(--muted)}
-.buy{background:#25D366;color:#fff;border:0;padding:10px 16px;border-radius:999px;font-weight:700}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);box-shadow:0 -2px 12px rgba(0,0,0,.08);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px))}
-nav button{flex:1;border:0;background:none;color:var(--muted);font-size:12px;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
-nav button span{font-size:20px}
-nav button.on{color:var(--brand);font-weight:700}
-.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--brand);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9}
+.card b{display:block}
+.card small{color:var(--ok);font-weight:600;font-size:.8rem}
+.pop{position:absolute;top:8px;left:8px;background:#f59e0b;color:#fff;font-size:.65rem;font-weight:800;padding:3px 8px;border-radius:999px}
+.box{background:var(--card);border-radius:16px;padding:14px;box-shadow:var(--shadow);margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.pay b{display:block;font-size:1.05rem;margin-top:2px}
+.back{border:0;background:var(--chip);color:var(--text);padding:10px 16px;border-radius:12px;font-weight:700;margin-bottom:12px}
+.hero-img{width:100%;height:150px;object-fit:cover;border-radius:18px;margin-bottom:10px;display:block}
+.pack{display:flex;justify-content:space-between;align-items:center;background:var(--card);border:2px solid transparent;border-radius:14px;padding:13px 14px;margin-bottom:8px;box-shadow:var(--shadow);width:100%;color:inherit;text-align:left;font-size:1rem}
+.pack.on{border-color:var(--brand2);background:var(--chip)}
+.pack small{color:var(--muted)}
+label{display:block;font-weight:700;font-size:.85rem;margin:12px 0 4px}
+input.f{width:100%;padding:13px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-size:1rem;outline:none}
+input.f:focus{border-color:var(--brand2)}
+.seg{display:flex;gap:8px}
+.seg button{flex:1;padding:12px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font-weight:700}
+.seg button.on{border-color:var(--brand2);background:var(--chip)}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.15rem;margin-top:14px}
+.step{font-size:.8rem;color:var(--muted);margin-bottom:6px;font-weight:700}
+.faq details{background:var(--card);border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:var(--shadow)}
+.faq summary{font-weight:700}
+.faq p{margin-top:8px;color:var(--muted);font-size:.9rem}
+.ord{background:var(--card);border-radius:14px;padding:12px 14px;margin-bottom:8px;box-shadow:var(--shadow)}
+.ord small{color:var(--muted)}
+.empty{text-align:center;color:var(--muted);padding:30px 0}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);box-shadow:0 -2px 12px rgba(0,0,0,.1);padding:8px 4px calc(8px + env(safe-area-inset-bottom,0px));z-index:6}
+nav button{flex:1;border:0;background:none;color:var(--muted);font-size:.72rem;padding:6px 0;display:flex;flex-direction:column;align-items:center;gap:2px}
+nav button span{font-size:1.3rem}
+nav button.on{color:var(--brand2);font-weight:800}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:var(--brand);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:.9rem;opacity:0;pointer-events:none;transition:opacity .2s;z-index:9;max-width:90%;text-align:center}
 .toast.show{opacity:1}
 </style>
 </head>
 <body>
 <header>
   <div><h1>MARKET STORE SHOP</h1><div class="status">● Admin en ligne</div></div>
-  <div class="wallet"><span>0 Ar</span><button onclick="toast('Recharge bientôt disponible')">+ Recharger</button></div>
+  <div class="wallet">0 Ar</div>
 </header>
 
-<main id="home">
-  <h2>Jeux populaires</h2>
-  <p class="sub">Rechargez vos jeux préférés instantanément.</p>
-  <div class="tabs">
-    <button class="tab on" data-t="topup">🎮 Top Up</button>
-    <button class="tab" data-t="gift">🎁 Cartes Cadeaux</button>
+<!-- ACCUEIL -->
+<main id="v-home">
+  <div class="hero">
+    <h2>Recharge Free Fire & PUBG</h2>
+    <p>Diamants, abonnements, UC et packs. Livraison en quelques minutes.</p>
+    <button class="btn" onclick="document.getElementById('games').scrollIntoView({behavior:'smooth'})">Choisir mon jeu</button>
   </div>
-  <input class="search" id="q" placeholder="🔍 Rechercher un jeu...">
+  <div class="badges"><span>🔒 Fiable & sécurisé</span><span>💎 Diamants & UC</span><span>⚡ Livraison rapide</span></div>
+  <h3 id="games">Jeux populaires</h3>
   <div class="grid" id="grid"></div>
-  <div class="trust">
-    <span>⚡ Livraison instantanée</span><span>📱 Mvola</span><span>🟠 Orange Money</span><span>🔴 Airtel Money</span>
+  <h3>Livraison rapide</h3>
+  <div class="box pay">
+    <div class="sub" style="margin:0">Paiement par Mvola, Orange Money ou Airtel Money</div>
+  </div>
+  <div class="box">
+    <div class="row"><div><b>Besoin d'aide ?</b><div class="sub" style="margin:0">Contactez-nous directement.</div></div>
+    <button class="btn g" onclick="wa('Salut Market Store Shop, j’ai besoin d’aide.')">WhatsApp</button></div>
   </div>
 </main>
 
-<main id="ffpage" class="hidden">
-  <button class="back" onclick="goHome()">← Retour</button>
-  <img class="hero" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&q=80" alt="">
-  <h2>Free Fire - Diamants</h2>
-  <p class="sub">Choisissez un pack, puis entrez votre ID.</p>
-  <input class="idbox" id="ffid" inputmode="numeric" placeholder="Entrez votre ID Free Fire ici...">
+<!-- PAGE JEU -->
+<main id="v-game" class="hidden">
+  <button class="back" onclick="show('home')">← Retour</button>
+  <img class="hero-img" id="g-img" alt="">
+  <h2 id="g-title"></h2>
+  <p class="sub">Choisissez un pack, puis entrez votre compte de jeu.</p>
   <div id="packs"></div>
+  <div id="form" class="hidden">
+    <div class="step">VOTRE COMPTE DE JEU</div>
+    <label>Identifiant du jeu (UID)</label><input class="f" id="uid" inputmode="numeric" placeholder="Votre ID">
+    <label>Pseudo dans le jeu</label><input class="f" id="pseudo" placeholder="Pseudo exact">
+    <label>Numéro de contact</label><input class="f" id="phone" inputmode="tel" placeholder="03X XX XXX XX">
+    <label>Paiement</label>
+    <div class="seg" id="seg"></div>
+    <div class="box pay hidden" id="paybox" style="margin-top:12px"></div>
+    <label>Référence de transaction (SMS)</label><input class="f" id="ref" placeholder="Référence reçue par SMS">
+    <div class="total"><span>Total à payer</span><span id="total">0 Ar</span></div>
+    <button class="btn p" onclick="order()">Valider la commande</button>
+    <p class="sub" style="margin-top:8px">La commande est envoyée sur WhatsApp pour validation. Livraison 1 à 10 min après paiement.</p>
+  </div>
+</main>
+
+<!-- HISTORIQUE -->
+<main id="v-hist" class="hidden">
+  <h2>Mes commandes</h2><p class="sub">Suivez vos recharges.</p>
+  <div id="hist"></div>
+</main>
+
+<!-- SUPPORT -->
+<main id="v-sup" class="hidden">
+  <h2>Support</h2><p class="sub">Nous répondons chaque jour, en général en moins de 10 minutes.</p>
+  <div class="box"><div class="row"><b>Discuter avec nous</b><button class="btn g" onclick="wa('Salut Market Store Shop, j’ai besoin d’aide.')">WhatsApp</button></div></div>
+  <h3>Questions fréquentes</h3>
+  <div class="faq">
+    <details><summary>Ma commande est en attente, que faire ?</summary><p>Vérifiez que la référence de paiement est correcte, puis écrivez-nous sur WhatsApp avec votre UID.</p></details>
+    <details><summary>Combien de temps pour recevoir mes diamants ?</summary><p>De 1 à 10 minutes après validation du paiement.</p></details>
+    <details><summary>Je n'ai pas reçu mes diamants ou UC</summary><p>Contactez-nous avec votre UID et la référence du paiement.</p></details>
+    <details><summary>Comment payer ?</summary><p>Par Mvola, Orange Money ou Airtel Money, puis saisissez la référence du SMS.</p></details>
+  </div>
+</main>
+
+<!-- REGLAGES -->
+<main id="v-set" class="hidden">
+  <h2>Paramètres</h2>
+  <label>Thème</label>
+  <div class="seg" id="theme"><button data-m="auto">Auto</button><button data-m="dark">Sombre</button><button data-m="light">Clair</button></div>
+  <label>Taille de l'interface : <span id="fsv">100</span>%</label>
+  <div class="seg"><button onclick="fs(-10)">−</button><button onclick="fs(10)">+</button><button onclick="fs(0)">Réinitialiser</button></div>
 </main>
 
 <nav>
-  <button class="on" onclick="goHome()"><span>🏠</span>Accueil</button>
-  <button onclick="toast('Historique vide')"><span>🕒</span>Historique</button>
-  <button onclick="toast('Connexion bientôt disponible')"><span>👤</span>Compte</button>
-  <button onclick="document.body.classList.toggle('dark')"><span>🌙</span>Thème</button>
-  <button onclick="openWA('Salut Market Store Shop, j’ai besoin d’aide.')"><span>💬</span>Support</button>
+  <button data-v="home" class="on"><span>🏠</span>Accueil</button>
+  <button data-v="hist"><span>🕒</span>Historique</button>
+  <button data-v="sup"><span>💬</span>Support</button>
+  <button data-v="set"><span>⚙️</span>Réglages</button>
 </nav>
 <div class="toast" id="toast"></div>
 
 <script>
-const WA="261384058259";
-const packs=[
- {name:"100 Diamants",price:"5 000 Ar"},{name:"210 Diamants",price:"10 000 Ar"},
- {name:"310 Diamants",price:"15 000 Ar"},{name:"520 Diamants",price:"24 000 Ar"},
- {name:"1060 Diamants",price:"46 000 Ar"},{name:"2180 Diamants",price:"90 000 Ar"},
- {name:"Weekly Membership",price:"12 000 Ar"},{name:"Monthly Membership",price:"55 000 Ar"}
-];
-// action:"ff" = misokatra ny pejy Free Fire. Ny hafa = "bientôt disponible".
-const DATA={
- topup:[
-  {n:"Free Fire",s:"Recharge Diamonds",p:"5 000 Ar",c:"#f97316",i:"🔥",img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&q=80",a:"ff"},
-  {n:"PUBG Mobile",s:"Recharge UC",c:"#ca8a04",i:"🎯",img:"https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=800&q=80"},
-  {n:"Mobile Legends",s:"Recharge Diamonds",c:"#2563eb",i:"⚔️"},
-  {n:"Call of Duty",s:"Recharge CP",c:"#374151",i:"🔫"}
- ],
- gift:[
-  {n:"Google Play",s:"Carte cadeau",c:"#16a34a",i:"▶️"},
-  {n:"Steam",s:"Carte cadeau",c:"#1e3a5f",i:"🎲"},
-  {n:"iTunes",s:"Carte cadeau",c:"#db2777",i:"🎵"}
- ]
+/* ====== A OVAINA ETO ====== */
+const CFG={
+  wa:"261384058259",
+  pay:{ // ovay ny laharan'ny Mvola / Orange Money / Airtel Money-nao
+    "Mvola":{num:"03X XX XXX XX",name:"Market Store Shop"},
+    "Orange Money":{num:"03X XX XXX XX",name:"Market Store Shop"},
+    "Airtel Money":{num:"03X XX XXX XX",name:"Market Store Shop"}
+  }
 };
-let tab="topup";
-const $=id=>document.getElementById(id), grid=$("grid"), q=$("q");
+const GAMES={
+ ff:{n:"Free Fire",s:"Diamants & abonnements",pop:1,
+  img:"https://images.unsplash.com/photo-1542751371-adc38448a05e?w=800&q=80",
+  packs:[["100 Diamants",5000],["210 Diamants",10000],["310 Diamants",15000],["520 Diamants",24000],["1060 Diamants",46000],["2180 Diamants",90000],["Weekly Membership",12000],["Monthly Membership",55000]]},
+ pubg:{n:"PUBG Mobile",s:"UC, Prime, Pass, Packs",
+  img:"https://images.unsplash.com/photo-1552820728-8b83bb6b773f?w=800&q=80",
+  packs:[["60 UC",5000],["325 UC",25000],["660 UC",50000],["1800 UC",125000]]} // vidiny ohatra: ovay
+};
+/* ========================== */
+const $=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString("fr-FR").replace(/\u202f|\u00a0/g," ")+" Ar";
+const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let game=null,pick=null,payM=null,tt;
 
-function render(){
-  const k=q.value.trim().toLowerCase();
-  const list=DATA[tab].filter(g=>g.n.toLowerCase().includes(k));
-  grid.innerHTML=list.length?list.map((g,i)=>`
-    <button class="card" onclick="openGame('${tab}',${DATA[tab].indexOf(g)})">
-      <div class="img" style="background:linear-gradient(135deg,${g.c},#0b1020)">${g.img?`<img src="${g.img}" alt="">`:g.i}</div>
-      <div class="t"><b>${g.n}</b><small>● ${g.s}</small>${g.p?`<em>À partir de ${g.p}</em>`:`<em>Bientôt disponible</em>`}</div>
-    </button>`).join(""):'<div class="empty">Aucun jeu trouvé</div>';
-}
-function openGame(t,i){
-  const g=DATA[t][i];
-  if(g.a==="ff")showFF(); else toast(g.n+" : bientôt disponible");
-}
-function showFF(){
-  $("home").classList.add("hidden");$("ffpage").classList.remove("hidden");
-  $("packs").innerHTML=packs.map(p=>`
-    <div class="price"><div><b>💎 ${p.name}</b><br><small>${p.price}</small></div>
-    <button class="buy" onclick="buy('${p.name}')">Acheter</button></div>`).join("");
+function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2200)}
+function wa(m){window.open(`https://wa.me/${CFG.wa}?text=${encodeURIComponent(m)}`,"_blank")}
+function show(v){
+  ["home","game","hist","sup","set"].forEach(x=>$("v-"+x).classList.toggle("hidden",x!==v));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  if(v==="hist")renderHist();
   window.scrollTo(0,0);
 }
-function goHome(){$("ffpage").classList.add("hidden");$("home").classList.remove("hidden");window.scrollTo(0,0)}
-function openWA(msg){window.open(`https://wa.me/${WA}?text=${encodeURIComponent(msg)}`,"_blank")}
-function buy(pack){
-  const id=$("ffid").value.trim();
-  if(!id){toast("Ampidiro aloha ny ID Free Fire-nao!");$("ffid").focus();return}
-  openWA(`Salut Market Store Shop, je veux acheter ${pack} - ID Free Fire: ${id}`);
+document.querySelectorAll("nav button").forEach(b=>b.onclick=()=>show(b.dataset.v));
+
+/* accueil */
+$("grid").innerHTML=Object.entries(GAMES).map(([k,g])=>`
+ <button class="card" onclick="openGame('${k}')">${g.pop?'<span class="pop">POPULAIRE</span>':''}
+ <img src="${g.img}" alt=""><div class="t"><b>${g.n}</b><small>● ${g.s}</small></div></button>`).join("");
+
+/* jeu */
+function openGame(k){
+  game=k;pick=null;payM=null;const g=GAMES[k];
+  $("g-img").src=g.img;$("g-title").textContent=g.n;
+  $("packs").innerHTML=g.packs.map((p,i)=>`<button class="pack" onclick="choose(${i})"><div><b>💎 ${p[0]}</b><br><small>${fmt(p[1])}</small></div><span>＋</span></button>`).join("");
+  $("form").classList.add("hidden");$("paybox").classList.add("hidden");
+  $("seg").innerHTML=Object.keys(CFG.pay).map(m=>`<button onclick="setPay('${m}')">${m}</button>`).join("");
+  ["uid","pseudo","ref"].forEach(i=>$(i).value="");$("phone").value=ls.get("phone","");
+  show("game");
 }
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
-  document.querySelectorAll(".tab").forEach(x=>x.classList.remove("on"));
-  b.classList.add("on");tab=b.dataset.t;render();
-});
-q.oninput=render;
-let tt;function toast(m){const t=$("toast");t.textContent=m;t.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>t.classList.remove("show"),2000)}
-render();
+function choose(i){
+  pick=i;
+  document.querySelectorAll(".pack").forEach((b,j)=>{b.classList.toggle("on",j===i);b.lastElementChild.textContent=j===i?"✓":"＋"});
+  $("total").textContent=fmt(GAMES[game].packs[i][1]);
+  $("form").classList.remove("hidden");
+  $("form").scrollIntoView({behavior:"smooth"});
+}
+function setPay(m){
+  payM=m;const p=CFG.pay[m];
+  document.querySelectorAll("#seg button").forEach(b=>b.classList.toggle("on",b.textContent===m));
+  $("paybox").classList.remove("hidden");
+  $("paybox").innerHTML=`<div class="sub" style="margin:0">Envoyez ${fmt(GAMES[game].packs[pick][1])} au numéro :</div><b>${p.num}</b><div class="sub" style="margin:0">${p.name}</div>
+  <button class="btn p" style="margin-top:8px" onclick="navigator.clipboard&&navigator.clipboard.writeText('${p.num.replace(/\s/g,"")}');toast('Numéro copié')">Copier le numéro</button>`;
+}
+function order(){
+  const uid=$("uid").value.trim(),ps=$("pseudo").value.trim(),ph=$("phone").value.trim(),ref=$("ref").value.trim();
+  if(pick===null)return toast("Choisissez un pack");
+  if(!uid||!ps||!ph)return toast("Remplissez UID, pseudo et numéro");
+  if(!payM)return toast("Choisissez un mode de paiement");
+  if(!ref)return toast("Entrez la référence du SMS de paiement");
+  const g=GAMES[game],p=g.packs[pick];
+  ls.set("phone",ph);
+  const h=ls.get("orders",[]);
+  h.unshift({g:g.n,pack:p[0],price:p[1],uid,ps,pay:payM,ref,d:new Date().toLocaleString("fr-FR")});
+  ls.set("orders",h.slice(0,50));
+  wa(`Salut Market Store Shop, nouvelle commande :\n${g.n} - ${p[0]} (${fmt(p[1])})\nID: ${uid}\nPseudo: ${ps}\nTéléphone: ${ph}\nPaiement: ${payM}\nRéférence: ${ref}`);
+  toast("Commande envoyée ✓");show("hist");
+}
+function renderHist(){
+  const h=ls.get("orders",[]);
+  $("hist").innerHTML=h.length?h.map(o=>`<div class="ord"><div class="row"><b>${o.g} - ${o.pack}</b><b>${fmt(o.price)}</b></div><small>${o.d} · ${o.pay}<br>ID ${o.uid} · Réf ${o.ref}</small></div>`).join(""):'<div class="empty">Aucune commande pour le moment</div>';
+}
+
+/* réglages */
+function theme(m){
+  ls.set("theme",m);
+  const dark=m==="dark"||(m==="auto"&&matchMedia("(prefers-color-scheme: dark)").matches);
+  document.body.classList.toggle("dark",dark);
+  document.querySelectorAll("#theme button").forEach(b=>b.classList.toggle("on",b.dataset.m===m));
+}
+document.querySelectorAll("#theme button").forEach(b=>b.onclick=()=>theme(b.dataset.m));
+function fs(d){
+  let v=d===0?100:Math.min(130,Math.max(80,ls.get("fs",100)+d));
+  ls.set("fs",v);document.documentElement.style.setProperty("--fs",16*v/100+"px");$("fsv").textContent=v;
+}
+theme(ls.get("theme","auto"));
+document.documentElement.style.setProperty("--fs",16*ls.get("fs",100)/100+"px");$("fsv").textContent=ls.get("fs",100);
 </script>
 </body>
 </html>
